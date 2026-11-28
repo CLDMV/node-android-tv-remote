@@ -39,7 +39,7 @@ jobs:
     uses: CLDMV/.github/.github/workflows/reusable-bundle-size.yml@v4
     with:
       build_command: "npm run build:ci"
-      # The published entry points: the tsup bundle and the verbatim CJS wrapper (sourcemaps are not published).
+      # The published entry points: the per-module build output and the verbatim CJS wrapper (sourcemaps are not published).
       dist_paths: "dist/**.mjs,dist/**.cjs"
       # warning_pct: 5
       # warning_bytes: 500

@@ -20,8 +20,8 @@
  * Node's require(esm). The ESM entry exports two distinct values (createRemote, also the default, and createAndroidTVRemote),
  * so require() returns the module object: `{ __esModule, default: createRemote, createRemote, createAndroidTVRemote }`.
  *
- * tsup.config.mjs copies this file verbatim to dist/index.cjs, so it is never bundled.
- * Its `require("./index.mjs")` resolves to src/index.mjs in a checkout and to the bundle in dist/.
+ * scripts/build.mjs copies this file verbatim to dist/index.cjs, so it is never transformed.
+ * Its `require("./index.mjs")` resolves to src/index.mjs in a checkout and to dist/index.mjs.
  *
  * @module @cldmv/node-android-tv-remote
  */

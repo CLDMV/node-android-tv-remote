@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/node-android-tv-remote
- *	@Filename: /tools/screencap/screencap-debug.mjs
+ *	@Filename: tools/screencap/screencap-debug.mjs
  *	@Date: 2025-10-15T17:29:39-07:00 (1760574579)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T12:09:08-08:00 (1793563748)
+ *	@Last modified time: 2026-11-28T09:59:05-08:00 (1795888745)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

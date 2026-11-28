@@ -436,7 +436,7 @@ Contributions are welcome — open an issue or a pull request on [GitHub](https:
 
 ```bash
 npm test          # Vitest against src/, the CommonJS entry tests and the suite again against the build in dist/
-npm run build     # tsup: src/index.mjs → dist/index.mjs, src/index.cjs copied to dist/index.cjs
+npm run build     # esbuild, one minified file per src/ module in dist/ (JSON copied, src/index.cjs copied verbatim)
 npm run lint      # ESLint
 npm run format    # Prettier
 ```

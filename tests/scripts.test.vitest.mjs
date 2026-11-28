@@ -28,7 +28,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const scriptsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts");
-const scriptFiles = readdirSync(scriptsDir).filter((f) => /\.(mjs|js|cjs)$/.test(f));
+// build.mjs is the dist/ build: it has no main() and runs on import, so it is not a CLI script.
+const scriptFiles = readdirSync(scriptsDir).filter((f) => /\.(mjs|js|cjs)$/.test(f) && f !== "build.mjs");
 
 describe("scripts/ smoke test", () => {
 	test("finds the scripts", () => {

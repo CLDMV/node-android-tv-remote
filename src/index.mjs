@@ -16,8 +16,8 @@
 /**
  * ES Module entry point for @cldmv/node-android-tv-remote
  *
- * Re-exports the main createRemote function and createAndroidTVRemote. tsup bundles
- * this file into dist/index.mjs; src/index.cjs loads it for require().
+ * Re-exports the main createRemote function and createAndroidTVRemote. The build
+ * minifies this file into dist/index.mjs; src/index.cjs loads it for require().
  *
  * @module @cldmv/node-android-tv-remote
  */

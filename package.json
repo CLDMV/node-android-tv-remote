@@ -18,7 +18,7 @@
 	},
 	"scripts": {
 		"setup-device": "node scripts/setup-device.mjs",
-		"build": "tsup",
+		"build": "node scripts/build.mjs",
 		"build:ci": "npm run lint && npm run format:check && npm run build",
 		"prepack": "npm run build",
 		"test": "node tests/run-vitest.mjs && npm run test:cjs && npm run test:dist",
@@ -96,10 +96,10 @@
 		"@eslint/json": "^2.1.1",
 		"@eslint/markdown": "^9.0.0",
 		"@vitest/coverage-v8": "^5.0.5",
+		"esbuild": "^0.28.2",
 		"eslint": "^10.14.0",
 		"globals": "^17.14.0",
 		"prettier": "^3.9.10",
-		"tsup": "^9.0.0",
 		"typescript": "^6.0.3",
 		"vitest": "^5.0.5"
 	}

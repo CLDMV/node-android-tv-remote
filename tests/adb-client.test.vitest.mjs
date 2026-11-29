@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/node-android-tv-remote
- *	@Filename: /tests/adb-client.test.vitest.mjs
+ *	@Filename: tests/adb-client.test.vitest.mjs
  *	@Date: 2026-11-01T15:18:05-08:00 (1793575085)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-07T21:15:48-08:00 (1794114948)
+ *	@Last modified time: 2026-11-28T09:59:04-08:00 (1795888744)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *

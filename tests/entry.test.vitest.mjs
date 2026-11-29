@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/node-android-tv-remote
- *	@Filename: /tests/entry.test.vitest.mjs
+ *	@Filename: tests/entry.test.vitest.mjs
  *	@Date: 2026-11-01T12:07:55-08:00 (1793563675)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-11-01T16:31:26-08:00 (1793579486)
+ *	@Last modified time: 2026-11-28T09:59:04-08:00 (1795888744)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -42,16 +42,18 @@ describe.skipIf(import.meta.env.MODE === "dist")("package entry points (source)"
 		expect(typeof esm.createAndroidTVRemote).toBe("function");
 	});
 
-	test("src/index.cjs maps the ESM entry to the CommonJS shape", () => {
-		const createRemote = require(path.join(root, "src", "index.cjs"));
+	test("src/index.cjs returns the module object the ESM entry exports", () => {
+		const cjs = require(path.join(root, "src", "index.cjs"));
 		// require() loads its own copy of the ESM graph outside Vite's module runner, so
-		// compare shape and names rather than object identity.
-		expect(typeof createRemote).toBe("function");
-		expect(createRemote.name).toBe(esm.default.name);
-		expect(createRemote.createRemote).toBe(createRemote);
-		expect(createRemote.default).toBe(createRemote);
-		expect(typeof createRemote.createAndroidTVRemote).toBe("function");
-		expect(createRemote.createAndroidTVRemote.name).toBe(esm.createAndroidTVRemote.name);
+		// compare shape and names rather than object identity with the imported namespace.
+		expect(typeof cjs).toBe("object");
+		expect(Object.keys(cjs).sort()).toEqual(["__esModule", "createAndroidTVRemote", "createRemote", "default"]);
+		expect(typeof cjs.createRemote).toBe("function");
+		expect(cjs.createRemote).toBe(cjs.default);
+		expect(cjs.createRemote.name).toBe(esm.default.name);
+		expect(typeof cjs.createAndroidTVRemote).toBe("function");
+		expect(cjs.createAndroidTVRemote.name).toBe(esm.createAndroidTVRemote.name);
+		expect(cjs.create).toBeUndefined();
 	});
 
 	test("src/index.cjs fails with a clear message where Node.js has no require(esm)", () => {

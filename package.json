@@ -1,6 +1,6 @@
 {
 	"name": "@cldmv/node-android-tv-remote",
-	"version": "2.3.0",
+	"version": "3.0.0",
 	"description": "A Node.js library for controlling Android TV devices via ADB keycodes and text input.",
 	"type": "module",
 	"main": "./dist/index.cjs",
@@ -18,7 +18,7 @@
 	},
 	"scripts": {
 		"setup-device": "node scripts/setup-device.mjs",
-		"build": "tsup",
+		"build": "node scripts/build.mjs",
 		"build:ci": "npm run lint && npm run format:check && npm run build",
 		"prepack": "npm run build",
 		"test": "node tests/run-vitest.mjs && npm run test:cjs && npm run test:dist",
@@ -88,18 +88,18 @@
 		"minimatch": "^11.0.3"
 	},
 	"devDependencies": {
-		"@cldmv/configs": "^1.4.0",
-		"@cldmv/fix-headers": "^2.2.4",
-		"@cldmv/vitest-runner": "^1.5.6",
+		"@cldmv/configs": "^1.5.0",
+		"@cldmv/fix-headers": "^2.6.1",
+		"@cldmv/vitest-runner": "^1.11.4",
 		"@eslint/css": "^2.0.1",
 		"@eslint/js": "^10.0.1",
 		"@eslint/json": "^2.1.1",
-		"@eslint/markdown": "^8.0.3",
+		"@eslint/markdown": "^9.0.0",
 		"@vitest/coverage-v8": "^5.0.5",
+		"esbuild": "^0.28.2",
 		"eslint": "^10.14.0",
 		"globals": "^17.14.0",
 		"prettier": "^3.9.10",
-		"tsup": "^9.0.0",
 		"typescript": "^6.0.3",
 		"vitest": "^5.0.5"
 	}

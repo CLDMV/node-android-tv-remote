@@ -1,13 +1,13 @@
 /**
  *
  *	@Project: @cldmv/node-android-tv-remote
- *	@Filename: /tests/scripts.test.vitest.mjs
+ *	@Filename: tests/scripts.test.vitest.mjs
  *	@Date: 2026-10-03T17:30:24-07:00 (1791073824)
  *	@Author: Nate Corcoran <CLDMV>
  *	@Email: <Shinrai@users.noreply.github.com>
  *	-----
  *	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
- *	@Last modified time: 2026-10-03T17:34:47-07:00 (1791074087)
+ *	@Last modified time: 2026-11-28T09:59:04-08:00 (1795888744)
  *	-----
  *	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
  *
@@ -28,7 +28,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const scriptsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "scripts");
-const scriptFiles = readdirSync(scriptsDir).filter((f) => /\.(mjs|js|cjs)$/.test(f));
+// build.mjs is the dist/ build: it has no main() and runs on import, so it is not a CLI script.
+const scriptFiles = readdirSync(scriptsDir).filter((f) => /\.(mjs|js|cjs)$/.test(f) && f !== "build.mjs");
 
 describe("scripts/ smoke test", () => {
 	test("finds the scripts", () => {

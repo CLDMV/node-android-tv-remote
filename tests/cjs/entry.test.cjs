@@ -47,6 +47,9 @@ test("require() returns the module object, matching import", async () => {
 	assert.equal(cjs.createAndroidTVRemote, esm.createAndroidTVRemote);
 	// The old CJS-only alias is gone.
 	assert.equal(cjs.create, undefined);
+	// Two distinct values: the shim must hand back the module object untouched, not decorate one export.
+	assert.ok(!Object.hasOwn(cjs.createRemote, "default"), "createRemote must not gain a .default property");
+	assert.ok(!Object.hasOwn(cjs.createRemote, "createAndroidTVRemote"), "createRemote must not gain the other export");
 });
 
 test("require() fails with a clear message where Node.js has no require(esm)", () => {

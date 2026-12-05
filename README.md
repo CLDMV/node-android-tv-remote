@@ -14,17 +14,17 @@ Every remote is an event source: operations report through structured `log` even
 
 ## ✨ What's New
 
-### Latest: v3.0.0 (November 2026)
+### Latest: v3.0.1 (December 2026)
 
-- **Generic CommonJS shim ([#121](https://github.com/CLDMV/node-android-tv-remote/pull/121))** — `require("@cldmv/node-android-tv-remote")` now returns the module object, the same exports `import` gives, instead of the `createRemote` function. Use `const { createRemote } = require("@cldmv/node-android-tv-remote")`; `.createRemote`, `.createAndroidTVRemote` and `.default` keep working. ESM `import` is unchanged.
-- [View full v3.0.0 Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.0.md)
+- **CJS shim sync and dev toolchain bumps ([#126](https://github.com/CLDMV/node-android-tv-remote/pull/126), [#128](https://github.com/CLDMV/node-android-tv-remote/pull/128))** — `src/index.cjs` follows the current CLDMV package-layout template; `require()` still returns the same module object as in v3.0.0, so nothing changes for consumers. `@cldmv/fix-headers`, `@cldmv/vitest-runner` and vitest are bumped in the dev toolchain.
+- [View full v3.0.1 Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.1.md)
 
 ### Recent Releases
 
+- **v3.0.0** (November 2026) — `require()` returns the module object (the same exports `import` gives) through the generic CJS shim, instead of the `createRemote` function ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.0.md))
 - **v2.3.0** (November 2026) — talks to the device through `@cldmv/droidsock` instead of `@devicefarmer/adbkit`, so the `adb` tool is no longer needed; `engines.node` is `>=22.15.0` ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v2/v2.3.0.md))
 - **v2.2.1** (November 2026) — `engines.node` lowered to `>=22.12.0`, the runtime floor; the 22.22.0 toolchain floor moves to `devEngines` ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v2/v2.2.1.md))
 - **v2.2.0** (November 2026) — library layout with a tsup build into `dist/`, `@devicefarmer/adbkit` 4, `waitBootComplete(timeout)` rejects at its timeout, and `screencap()` reports the file saved only once written; declared Node.js `>=22.22.0` ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v2/v2.2.0.md))
-- **v2.1.9** (October 2026) — `brace-expansion` security fix in the dev toolchain and dev-tooling bumps; no runtime change ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v2/v2.1.9.md))
 
 > **Note:** v2.1.1 through v2.1.6 were released on GitHub but never published to npm; npm went from v2.1.0 straight to v2.1.7. See the changelogs for what changed in between, including the Node.js 20.9.0 floor from v2.1.1.
 

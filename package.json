@@ -89,18 +89,18 @@
 	},
 	"devDependencies": {
 		"@cldmv/configs": "^1.5.0",
-		"@cldmv/fix-headers": "^2.6.1",
-		"@cldmv/vitest-runner": "^1.11.4",
+		"@cldmv/fix-headers": "^2.6.3",
+		"@cldmv/vitest-runner": "^1.11.6",
 		"@eslint/css": "^2.0.1",
 		"@eslint/js": "^10.0.1",
 		"@eslint/json": "^2.1.1",
 		"@eslint/markdown": "^9.0.0",
-		"@vitest/coverage-v8": "^5.0.5",
+		"@vitest/coverage-v8": "^5.1.2",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.14.0",
 		"globals": "^17.14.0",
 		"prettier": "^3.9.10",
 		"typescript": "^6.0.3",
-		"vitest": "^5.0.5"
+		"vitest": "^5.1.2"
 	}
 }

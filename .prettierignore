@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+tmp/
+trash/
+package-lock.json
+*.min.*
+# CI workflow YAML is deliberately 4-space indented; prettier would reindent it.
+*.yml
+*.yaml

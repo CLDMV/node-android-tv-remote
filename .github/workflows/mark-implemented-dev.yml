@@ -1,0 +1,44 @@
+#
+# @Project: @cldmv/node-android-tv-remote
+# @Filename: .github/workflows/mark-implemented-dev.yml
+# @Date: 2026-12-06 00:00:00 -07:00 (1796688000)
+# @Author: Nate Corcoran <CLDMV>
+# @Email: <Shinrai@users.noreply.github.com>
+# @Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
+#
+
+# Individual repo: .github/workflows/mark-implemented-dev.yml
+#
+# Dev-trunk repos only: moves every open issue a push to `dev` resolves to
+# `status: implemented - dev` — "built, not yet on the integration branch".
+# The v4 staging repos get the equivalent on `next`/`hotfixes` from
+# next-release.yml / hotfixes-release.yml already. The issue stays open; it
+# moves to `status: implemented` when the work is promoted and closes when the
+# release ships. See reusable-mark-implemented-dev.yml for the mechanics.
+#
+# Default for a dev-trunk repo: ON. Delete this file to opt out. The commit
+# range excludes everything already on the default branch or on `next`, so
+# promoting dev → next never re-marks, and an issue already at
+# `status: implemented` (or verified) is never downgraded.
+name: 🏷️ Mark Implemented on Dev
+
+on:
+    push:
+        branches: [dev]
+    workflow_dispatch: # manual kick — backfills the whole branch's unmarked queue
+
+# Serialize: each run re-walks the whole unreleased queue, so queueing (not
+# cancelling) keeps the labels converging; the action itself is idempotent.
+concurrency:
+    group: mark-implemented-dev-${{ github.repository }}
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    mark-implemented-dev:
+        uses: CLDMV/.github/.github/workflows/reusable-mark-implemented-dev.yml@v4
+        secrets:
+            BOT_APP_CLIENT_ID: ${{ secrets.CLDMV_BOT_APP_CLIENT_ID }}
+            BOT_APP_PRIVATE_KEY: ${{ secrets.CLDMV_BOT_APP_PRIVATE_KEY }}

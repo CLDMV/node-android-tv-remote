@@ -88,8 +88,8 @@
 		"minimatch": "^11.0.3"
 	},
 	"devDependencies": {
-		"@cldmv/configs": "^1.7.1",
-		"@cldmv/fix-headers": "^2.6.4",
+		"@cldmv/configs": "^1.8.0",
+		"@cldmv/fix-headers": "^2.7.1",
 		"@cldmv/vitest-runner": "^2.2.2",
 		"@eslint/css": "^2.0.1",
 		"@eslint/js": "^10.0.1",

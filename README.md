@@ -16,7 +16,7 @@ Every remote is an event source: operations report through structured `log` even
 
 ### Latest: v3.0.5 (December 2026)
 
-- **Dev tooling only** — `@cldmv/fix-headers` 2.8.0, `@cldmv/configs` 1.8.0 and `@cldmv/vitest-runner` 2.2.4 ([#145](https://github.com/CLDMV/node-android-tv-remote/pull/145), [#147](https://github.com/CLDMV/node-android-tv-remote/pull/147), [#148](https://github.com/CLDMV/node-android-tv-remote/pull/148), [#149](https://github.com/CLDMV/node-android-tv-remote/pull/149)). No runtime code changed.
+- **Dev tooling only** — `@cldmv/fix-headers` 2.9.0, `@cldmv/configs` 1.8.1 and `@cldmv/vitest-runner` 2.2.4 ([#145](https://github.com/CLDMV/node-android-tv-remote/pull/145), [#147](https://github.com/CLDMV/node-android-tv-remote/pull/147), [#148](https://github.com/CLDMV/node-android-tv-remote/pull/148), [#149](https://github.com/CLDMV/node-android-tv-remote/pull/149), [#151](https://github.com/CLDMV/node-android-tv-remote/pull/151)). No runtime code changed.
 - [View full v3.0.5 Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.5.md)
 
 ### Recent Releases

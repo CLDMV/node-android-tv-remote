@@ -14,17 +14,17 @@ Every remote is an event source: operations report through structured `log` even
 
 ## ✨ What's New
 
-### Latest: v3.0.4 (December 2026)
+### Latest: v3.0.5 (December 2026)
 
-- **Test runner bump, no runtime change** — `@cldmv/vitest-runner` moves to 2.2.2, which passes a `--config` through to the coverage merge ([#142](https://github.com/CLDMV/node-android-tv-remote/pull/142)). Dev dependency only; no runtime code changed.
-- [View full v3.0.4 Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.4.md)
+- **Dev tooling only** — `@cldmv/fix-headers` 2.9.0, `@cldmv/configs` 1.8.1 and `@cldmv/vitest-runner` 2.2.4 ([#145](https://github.com/CLDMV/node-android-tv-remote/pull/145), [#147](https://github.com/CLDMV/node-android-tv-remote/pull/147), [#148](https://github.com/CLDMV/node-android-tv-remote/pull/148), [#149](https://github.com/CLDMV/node-android-tv-remote/pull/149), [#151](https://github.com/CLDMV/node-android-tv-remote/pull/151)). No runtime code changed.
+- [View full v3.0.5 Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.5.md)
 
 ### Recent Releases
 
+- **v3.0.4** (December 2026) — `@cldmv/vitest-runner` 2.2.2 (dev dependency only); no runtime change ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.4.md))
 - **v3.0.3** (December 2026) — `@cldmv/vitest-runner` 2.2.1 and `@cldmv/configs` 1.7.1 (dev dependencies only); no runtime change ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.3.md))
 - **v3.0.2** (December 2026) — dev tooling bump (`@cldmv/fix-headers`, `@cldmv/configs`, `@cldmv/vitest-runner`) plus the `mark-implemented-dev` workflow and a `cla.yml` sync; the published package is unchanged ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.2.md))
 - **v3.0.1** (December 2026) — CommonJS shim synced with the package-layout template and the dev toolchain bumped; `require()` returns the same module object ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.1.md))
-- **v3.0.0** (November 2026) — `require()` returns the module object (the same exports `import` gives) through the generic CJS shim, instead of the `createRemote` function ([Changelog](https://github.com/CLDMV/node-android-tv-remote/blob/master/docs/changelog/v3/v3.0.0.md))
 
 > **Note:** v2.1.1 through v2.1.6 were released on GitHub but never published to npm; npm went from v2.1.0 straight to v2.1.7. See the changelogs for what changed in between, including the Node.js 20.9.0 floor from v2.1.1.
 

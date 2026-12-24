@@ -145,3 +145,33 @@ jobs:
       TAGGER_EMAIL: ${{ secrets.CLDMV_BOT_EMAIL }}
       GPG_PRIVATE_KEY: ${{ secrets.CLDMV_BOT_GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.CLDMV_BOT_GPG_PASSPHRASE }}
+
+  # Build provenance for the release, a standard part of this template. In a
+  # repo that publishes to npm it finds npm's own proof for each package (made
+  # by `npm publish --provenance`) and signs nothing for it; the file for that
+  # proof is attached by security/provenance.yml, so an npm repo without that
+  # caller gets no file on the release for those packages. In a repo that
+  # doesn't publish to npm (or for a package npm has no proof for) it signs the
+  # tarballs publish-package handed over and attaches the result as
+  # <tarball>.intoto.jsonl. It also looks at what the release already carries,
+  # so a package never gets two proofs, on a re-run either. A private repo
+  # skips the job. A failing step inside doesn't fail the run; a problem shows
+  # as a warning and a job summary saying what is missing. A lost runner or a
+  # job timeout still can. Needs reusable-attest.yml to exist at @v4. See
+  # examples/guides/WORKFLOW-SETUP-GUIDE.md.
+  provenance:
+    needs: publish-package
+    # !cancelled() lets it run after a publish that partly failed (the core
+    # package published, a satellite did not): what was published still gets
+    # signed. A skipped publish-package has nothing to sign.
+    if: ${{ !cancelled() && needs.publish-package.result != 'skipped' && github.event.repository.visibility == 'public' && github.event.inputs.dry_run != 'true' }}
+    permissions:
+      id-token: write # signing identity
+      attestations: write # store the signed provenance on GitHub
+      contents: write # attach it to the release
+    uses: CLDMV/.github/.github/workflows/reusable-attest.yml@v4
+    with:
+      version: ${{ needs.publish-package.outputs.version }}
+      publish_to_npm: ${{ needs.publish-package.outputs.npm-enabled }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
+      is_prerelease: false
